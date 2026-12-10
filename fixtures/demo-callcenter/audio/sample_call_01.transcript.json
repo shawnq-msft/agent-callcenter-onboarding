@@ -1,0 +1,38 @@
+{
+  "callId": "AUDIO-CALL-001",
+  "locale": "zh-CN",
+  "channels": {
+    "0": "agent",
+    "1": "customer"
+  },
+  "phrases": [
+    {
+      "speaker": "agent",
+      "channel": 0,
+      "startMs": 400,
+      "endMs": 2200,
+      "text": "您好，欢迎致电星辰智行客服中心，请问有什么可以帮您？"
+    },
+    {
+      "speaker": "customer",
+      "channel": 1,
+      "startMs": 2400,
+      "endMs": 4200,
+      "text": "你好，我的车开了三年半了，想问一下电池还能享受三电质保吗？"
+    },
+    {
+      "speaker": "agent",
+      "channel": 0,
+      "startMs": 4600,
+      "endMs": 6800,
+      "text": "好的，三电质保政策是8年或16万公里，我马上为您核实具体车辆信息。"
+    },
+    {
+      "speaker": "customer",
+      "channel": 1,
+      "startMs": 7000,
+      "endMs": 7800,
+      "text": "嗯嗯，车架号后六位是882910。"
+    }
+  ]
+}

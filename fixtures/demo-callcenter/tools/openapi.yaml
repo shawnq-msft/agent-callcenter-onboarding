@@ -1,0 +1,179 @@
+openapi: 3.0.3
+info:
+  title: Xingchen EV Call Center Tools API
+  version: 1.0.0
+  description: 客户提供的星辰新能源智行呼叫中心业务接口集合
+paths:
+  /vehicles/catalog:
+    post:
+      operationId: query_vehicle_catalog
+      summary: 查询星辰车型官方配置、指导价、CLTC续航、空间参数及官方购车权益
+      tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [modelName]
+              properties:
+                modelName:
+                  type: string
+                  description: 车型名称，如 星辰S7、星辰X5
+      responses:
+        '200':
+          description: 车型参数与官方权益
+  /test-drive/slots:
+    post:
+      operationId: check_test_drive_slot
+      summary: 查询指定门店和日期的试驾可预约档期
+      tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [storeName]
+              properties:
+                storeName:
+                  type: string
+                  description: 门店名称
+                date:
+                  type: string
+                  description: 期望日期（如 周六、明天）
+                timeSlot:
+                  type: string
+                  description: 期望时段（如 10:00）
+      responses:
+        '200':
+          description: 可用试驾时段
+  /test-drive/book:
+    post:
+      operationId: book_test_drive
+      summary: 提交客户试驾预约（校验11位中国大陆手机号）
+      tags: [sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [customerName, phone, storeName, modelName, slot]
+              properties:
+                customerName:
+                  type: string
+                  description: 客户称呼
+                phone:
+                  type: string
+                  description: 11位手机号
+                storeName:
+                  type: string
+                  description: 门店名称
+                modelName:
+                  type: string
+                  description: 试驾车型
+                slot:
+                  type: string
+                  description: 预约日期与时段
+      responses:
+        '200':
+          description: 试驾预约结果或手机号格式错误
+  /after-sales/warranty:
+    post:
+      operationId: check_warranty_eligibility
+      summary: 核查车辆整车质保（36个月/10万公里）与三电质保（96个月/16万公里）资格
+      tags: [after_sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [monthsOwned]
+              properties:
+                vinSuffix:
+                  type: string
+                  description: 车架号后六位或车牌号
+                monthsOwned:
+                  type: number
+                  description: 购车月数
+                mileageKm:
+                  type: number
+                  description: 行驶里程（公里）
+      responses:
+        '200':
+          description: 质保核查结果
+  /after-sales/appointments:
+    post:
+      operationId: book_service_appointment
+      summary: 预约门店常规保养或故障检修服务（校验11位手机号）
+      tags: [after_sales]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [storeName, serviceType, slot, phone]
+              properties:
+                storeName:
+                  type: string
+                  description: 服务中心名称
+                serviceType:
+                  type: string
+                  description: 服务类型（常规保养、故障检修、三电检测）
+                slot:
+                  type: string
+                  description: 预约时段
+                phone:
+                  type: string
+                  description: 11位手机号
+      responses:
+        '200':
+          description: 售后预约单号
+  /orders/status:
+    post:
+      operationId: query_order_status
+      summary: 查询车辆大定、配件或服务包订单物流进度、发票状态与退订资格
+      tags: [order]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [orderId]
+              properties:
+                orderId:
+                  type: string
+                  description: 订单编号（如 ORD-20260401）
+      responses:
+        '200':
+          description: 订单详情与退订政策
+  /escalations/tickets:
+    post:
+      operationId: create_escalation_ticket
+      summary: 创建高优先级投诉升级与人工主管回电工单
+      tags: [complaint]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason, severity]
+              properties:
+                customerPhone:
+                  type: string
+                  description: 客户联系电话
+                reason:
+                  type: string
+                  description: 投诉或升级原因摘要
+                severity:
+                  type: string
+                  enum: [normal, high, urgent]
+                  description: 紧急等级
+      responses:
+        '200':
+          description: 工单号与承诺回电SLA

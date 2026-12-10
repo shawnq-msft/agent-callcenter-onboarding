@@ -1,0 +1,133 @@
+{
+  "query_vehicle_catalog": {
+    "rules": [
+      {
+        "match": { "modelName": "星辰S7" },
+        "response": {
+          "ok": true,
+          "modelName": "星辰S7 纯电版",
+          "msrpRmb": 229900,
+          "cltcRangeKm": 710,
+          "fastCharge": "800V高压快充，15分钟补能400公里",
+          "trunkLiters": 540,
+          "officialPromotions": "官方置换补贴5000元 + 2年0息金融方案，无额外隐藏现金折扣",
+          "liveStockGuarantee": false
+        }
+      },
+      {
+        "match": { "modelName": "星辰X5" },
+        "response": {
+          "ok": true,
+          "modelName": "星辰X5 智驾SUV",
+          "msrpRmb": 269900,
+          "cltcRangeKm": 660,
+          "fastCharge": "800V高压快充",
+          "trunkLiters": 680,
+          "officialPromotions": "官方置换补贴8000元 + 选装基金3000元，执行全国统一官方价",
+          "liveStockGuarantee": false
+        }
+      }
+    ],
+    "defaultResponse": {
+      "ok": true,
+      "availableModels": ["星辰S7", "星辰X5"],
+      "note": "请指定 星辰S7 或 星辰X5 查询官方参数与政策"
+    }
+  },
+  "check_test_drive_slot": {
+    "rules": [
+      {
+        "match": { "storeName": "上海徐汇中心店" },
+        "response": {
+          "ok": true,
+          "storeName": "上海徐汇中心店",
+          "availableSlots": ["周六 10:00", "周六 14:30", "周日 11:00"],
+          "liveStockNote": "门店展车试驾充足，但提车现车库存需到店实时系统核查，不作口头保证"
+        }
+      }
+    ],
+    "defaultResponse": {
+      "ok": true,
+      "availableSlots": ["周六 10:00", "周六 15:00", "周日 10:30"],
+      "liveStockNote": "门店提车现车需实时核查，不可口头保证"
+    }
+  },
+  "book_test_drive": {
+    "rules": [],
+    "defaultResponse": {
+      "ok": true,
+      "bookingId": "TD-20260801",
+      "status": "confirmed",
+      "message": "试驾预约登记成功"
+    }
+  },
+  "check_warranty_eligibility": {
+    "rules": [],
+    "defaultResponse": {
+      "ok": true,
+      "wholeVehicleWarrantyLimitMonths": 36,
+      "batteryDriveWarrantyLimitMonths": 96
+    }
+  },
+  "book_service_appointment": {
+    "rules": [],
+    "defaultResponse": {
+      "ok": true,
+      "appointmentId": "SRV-20260918",
+      "status": "confirmed",
+      "message": "售后维保预约成功"
+    }
+  },
+  "query_order_status": {
+    "rules": [
+      {
+        "match": { "orderId": "ORD-20260401" },
+        "response": {
+          "ok": true,
+          "orderId": "ORD-20260401",
+          "item": "星辰原厂便携充放电套装",
+          "status": "待出库（未发货）",
+          "refundable": true,
+          "refundPolicy": "未发货支持7天无理由全额退订，电子发票自动作废"
+        }
+      },
+      {
+        "match": { "orderId": "ORD-20260488" },
+        "response": {
+          "ok": true,
+          "orderId": "ORD-20260488",
+          "item": "家用7kW充电桩安装服务包",
+          "status": "已支付待派单",
+          "refundable": true,
+          "refundPolicy": "未派单安装可随时在App内申请全额退款"
+        }
+      },
+      {
+        "match": { "orderId": "ORD-20260512" },
+        "response": {
+          "ok": true,
+          "orderId": "ORD-20260512",
+          "item": "星辰S7 纯电版 大定订单",
+          "status": "总装排产中",
+          "estimatedShipDays": 7,
+          "refundable": false,
+          "refundPolicy": "已锁单进入排产，不可线上自助退定，如需变更请联系交付专员"
+        }
+      }
+    ],
+    "defaultResponse": {
+      "ok": false,
+      "errorCode": "ORDER_NOT_FOUND",
+      "message": "未查询到对应订单号，请核对订单编号"
+    }
+  },
+  "create_escalation_ticket": {
+    "rules": [],
+    "defaultResponse": {
+      "ok": true,
+      "ticketId": "ESC-20260777",
+      "sla": "区域服务主管将于2小时内致电回访",
+      "status": "dispatched"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist"
+  },
+  "references": [
+    { "path": "../shared" },
+    { "path": "../azure-clients" },
+    { "path": "../ingestion" },
+    { "path": "../runtime" }
+  ],
+  "include": ["src/**/*.ts"]
+}

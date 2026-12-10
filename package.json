@@ -1,0 +1,27 @@
+{
+  "name": "agent-callcenter-onboarding",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:packages": "tsc -b tsconfig.build.json",
+    "build:web": "npm --workspace=@cc-onboarding/web run build",
+    "build": "npm run build:packages && npm run build:web",
+    "typecheck": "npm run build:packages && npm --workspace=@cc-onboarding/web run typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev:server": "npm --workspace=@cc-onboarding/server run dev",
+    "dev:web": "npm --workspace=@cc-onboarding/web run dev",
+    "start": "npm --workspace=@cc-onboarding/server run start"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist"
+  },
+  "references": [
+    { "path": "../shared" },
+    { "path": "../azure-clients" },
+    { "path": "../eval" },
+    { "path": "../pr-manager" }
+  ],
+  "include": ["src/**/*.ts"]
+}

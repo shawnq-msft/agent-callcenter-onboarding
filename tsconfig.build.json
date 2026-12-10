@@ -1,0 +1,14 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/shared" },
+    { "path": "./packages/azure-clients" },
+    { "path": "./packages/pr-manager" },
+    { "path": "./packages/ingestion" },
+    { "path": "./packages/blueprint-generator" },
+    { "path": "./packages/runtime" },
+    { "path": "./packages/eval" },
+    { "path": "./packages/improver" },
+    { "path": "./apps/server" }
+  ]
+}
